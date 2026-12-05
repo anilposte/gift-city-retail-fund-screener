@@ -317,7 +317,7 @@ dash.draw('rows', (tbody) => {
     const st = tr.append('td').attr('class', 'c-st').attr('data-l', 'Status');
     const cls = r.status === 'Live' ? 'ok' : r.status === 'Check source' ? 'warn' : 'none';
     st.append('span').attr('class', 'pill ' + cls).text(r.status);
-    if (r.note) st.append('div').attr('class', 'note').text(r.note);
+    if (r.note && r.status !== 'Live') st.append('div').attr('class', 'note').text(r.note);
   });
 });
 
